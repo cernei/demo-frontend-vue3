@@ -12,7 +12,7 @@ const routes = [
   { path: '/products', permission: 'products.view', label: 'Products', icon: 'pi-box'},
 
   { path: '/categories', permission: 'categories.view', label: 'Categories', icon: 'pi-tag'},
-  { path: '/attributes', permission: 'roles.view', label: 'Roles', icon: 'pi-tags'},
+  // { path: '/attributes', permission: 'roles.view', label: 'Roles', icon: 'pi-tags'},
   { path: '/admins', permission: 'admins.view', label: 'Admins', icon: 'pi-users'},
   { path: '/roles', permission: 'roles.view', label: 'Roles', icon: 'pi-shield'},
 ];

@@ -28,9 +28,9 @@ function onSelect(fieldName, obj) {
 </script>
 
 <template>
-  <div class="p-component">
+  <div class="p-component flex gap-3 flex-column">
     <div class="flex gap-3" v-for="row in layout">
-      <div class="flex-1  mb-3" v-for="fieldName in row" >
+      <div class="flex-1" v-for="fieldName in row" >
         <label :for="fieldName" class="block text-900 font-medium mb-2">
           {{ form.config[fieldName].label  }}
         </label>

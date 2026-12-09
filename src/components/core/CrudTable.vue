@@ -14,6 +14,7 @@ const hasFilters = ref(false);
 const currentPage = ref(0);
 const sortField = ref('');
 const executionTime = ref(0);
+const loading = ref(false);
 
 const filters = ref({});
 Object.keys(props.config.columns).forEach(columnsName => {
@@ -46,16 +47,22 @@ onMounted( async () => {
 async function loadPaginated(page = 0, sortOrder = 1) {
   currentPage.value = page;
   const startTime = new Date();
-  const response = await http.post("/query", {
-    entity: props.config.entity,
-    filters: filters.value,
-    sort: { field: sortField.value, order: sortOrder},
-    page: (page + 1),
-  });
-  executionTime.value = new Date() - startTime;
+  loading.value = true;
+  try {
+    const response = await http.post("/query", {
+      entity: props.config.entity,
+      filters: filters.value,
+      sort: { field: sortField.value, order: sortOrder },
+      page: page + 1,
+    });
 
-  const axiosResponse = response.data;
-  pagination.value = axiosResponse.data;
+    pagination.value = response.data.data;
+  } catch (error) {
+    console.error(error);
+  } finally {
+    loading.value = false;
+    executionTime.value = new Date() - startTime;
+  }
 }
 function paginatorChange($event) {
   currentPage.value = $event.page;
@@ -131,6 +138,9 @@ function onSortOrder(order) {
         Total: {{ pagination.total }}
       </div>
     </div>
+  </template>
+  <template v-else-if="loading">
+    <div class="text-3xl flex justify-content-center">Loading...</div>
   </template>
   <template v-else>
     <div class="text-3xl flex justify-content-center">No data</div>
