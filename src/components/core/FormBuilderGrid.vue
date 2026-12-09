@@ -46,8 +46,21 @@ function onSelect(fieldName, obj) {
 
           <small class="p-error ml-1">{{ getError(fieldName) }}</small>
         </template>
+        <template v-if="form.config[fieldName].component === 'password'">
+          <InputText :id="fieldName"
+                     type="password"
+                     class="w-full"
+                     :class="{ 'p-invalid': form.errors[fieldName] }"
+                     v-model="form.state[fieldName]"
+                     :disabled="form.config[fieldName].disabled"
+                     @input="form.validate(fieldName)"
+          />
+
+          <small class="p-error ml-1">{{ getError(fieldName) }}</small>
+        </template>
         <template v-if="form.config[fieldName].component === 'list'" >
           <table>
+            <tbody>
             <tr>
               <td v-for="fieldName in form.config[fieldName].form.layout[0]" >
                 {{ fieldName }}
@@ -64,6 +77,7 @@ function onSelect(fieldName, obj) {
                 />
               </td>
             </tr>
+            </tbody>
           </table>
         </template>
         <template v-if="form.config[fieldName].component === 'textarea'">

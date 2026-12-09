@@ -14,7 +14,7 @@ export const config = {
         },
     },
     password: {
-        component: 'text',
+        component: 'password',
         label: 'Password',
         validation: {
             required: true,
